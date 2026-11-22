@@ -1,0 +1,7 @@
+{
+  "name": "lumenhub-demo",
+  "main": "src/worker.js",
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "workers_dev": true,
+  "compatibility_date": "2026-11-22"
+}
