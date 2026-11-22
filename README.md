@@ -43,6 +43,28 @@ LumenHub 的产品体验以“对话先行，信息可核验”为设计原则�
   <img src="lumenhub-demo-docs/lumenhub-readme-hero.svg" alt="LumenHub 艺人动态与活动信息演示" width="900" />
 </p>
 
+下面是当前 LumenHub 演示站的真实界面截面，覆盖桌面端对话、档期检索、商务邀约准备、信息来源核验以及移动端访问路径：
+
+<p align="center">
+  <img src="lumenhub-demo-docs/lumenhub-desktop-chat.png" alt="LumenHub 桌面端艺人信息对话界面" width="900" />
+</p>
+
+<p align="center">
+  <img src="lumenhub-demo-docs/lumenhub-availability-chat.png" alt="LumenHub 艺人档期与日历检索界面" width="900" />
+</p>
+
+<p align="center">
+  <img src="lumenhub-demo-docs/lumenhub-booking-prep.png" alt="LumenHub 演艺商务邀约准备界面" width="900" />
+</p>
+
+<p align="center">
+  <img src="lumenhub-demo-docs/lumenhub-source-review.png" alt="LumenHub 艺人信息来源与新鲜度核验界面" width="900" />
+</p>
+
+<p align="center">
+  <img src="lumenhub-demo-docs/lumenhub-mobile-chat.png" alt="LumenHub 移动端艺人信息对话界面" width="420" />
+</p>
+
 <p align="center">
   <a href="https://lumenhub.treasuresyq.top">打开桌面端演示</a> ·
   <a href="https://lumenhub.treasuresyq.top/mobile">打开移动端演示</a>
@@ -173,11 +195,6 @@ Web Client / Electron Desktop / Message Channels
 ~~~bash
 python3 -m http.server 8788 --directory public
 ~~~
-
-打开：
-
-- <http://127.0.0.1:8788/>
-- <http://127.0.0.1:8788/mobile.html>
 
 线上演示：
 
