@@ -1,10 +1,6 @@
 # LiveDot
 
 <p align="center">
-  <img src="livedot-demo-docs/livedot-desktop-chat.png" alt="LiveDot 桌面端生活个人智能体对话界面" width="100%" />
-</p>
-
-<p align="center">
   <strong>一个把行程、兴趣、美食、家居和生活灵感放在一起的个人 Agent</strong><br />
   用一句话交代生活琐事，让多个 Dot 分工处理，并把需要你确认的动作单独留出来。
 </p>
