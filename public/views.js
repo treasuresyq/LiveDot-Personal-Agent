@@ -1,6 +1,6 @@
 'use strict';
 
-window.LumenHubViews = (function () {
+window.LiveDotViews = (function () {
   const SHAPES = {
     blob: 'M31 5C46 3 59 17 59 32C59 48 46 60 30 59C14 59 4 46 5 30C6 15 16 5 31 5Z',
     cloud: 'M16 18C12 4 33 0 39 13C55 5 66 27 54 36C63 52 43 64 32 53C18 65 1 49 10 37C-1 27 4 17 16 18Z',
@@ -43,6 +43,7 @@ window.LumenHubViews = (function () {
     shield: '<path d="M12 2.8 19.5 6v5.6c0 5-3.2 8.4-7.5 9.9-4.3-1.5-7.5-4.9-7.5-9.9V6L12 2.8Z"/><path d="m9 12 2 2 4-4"/>',
     chart: '<path d="M4 20h16"/><rect x="6" y="11" width="2.8" height="6" rx="0.8"/><rect x="10.6" y="7" width="2.8" height="10" rx="0.8"/><rect x="15.2" y="9.5" width="2.8" height="7.5" rx="0.8"/>',
     phone: '<rect x="6.5" y="2.5" width="11" height="19" rx="2.4"/><path d="M11 18.2h2"/>',
+    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
     dot: '<circle cx="12" cy="12" r="5" fill="currentColor" stroke="none"/>',
   };
 
@@ -994,7 +995,7 @@ window.LumenHubViews = (function () {
     const pending = list.filter((a) => a.status === 'pending');
     return `
       <div>
-        <div class="small muted" style="margin-bottom:12px;">需要你处理 ${pending.length} · 所有商务邀约、档期锁定与对外发送均在此集中确认</div>
+        <div class="small muted" style="margin-bottom:12px;">需要你处理 ${pending.length} · 所有敏感写入、本机设备只读授权与高风险智能家居控制均在此集中确认</div>
         ${list
           .map((ap) => {
             const dot = state.dots.find((d) => d.id === ap.dotId) || state.dots[0];
@@ -1041,7 +1042,7 @@ window.LumenHubViews = (function () {
             <div class="page-head">
               <div>
                 <h1 class="page-h1">需要你处理</h1>
-                <p class="page-sub">商务邀约、档期锁定与对外发送的确认队列</p>
+                <p class="page-sub">私有成果写入、本机设备只读请求与智能家居高风险操作审批队列</p>
               </div>
             </div>
             ${renderAttentionCards(state)}
@@ -1093,8 +1094,8 @@ window.LumenHubViews = (function () {
             </div>
             ${
               wsJid === 'web:main'
-                ? `<div class="small">个人称呼：<strong>${esc(state.ownerProfile.preferredAddress)}</strong> <span class="chip success">已完成设置</span></div>`
-                : `<div class="tiny meta">独立工作区：不隐式共享其他艺人或合作方的档期信息</div>`
+                ? `<div class="small">Owner 专属称呼投影 (<code>miniclaw.owner.preferred_address</code>)：<strong>${esc(state.ownerProfile.preferredAddress)}</strong> <span class="chip success">首次唤醒已完成</span></div>`
+                : `<div class="tiny meta">非 Home 工作区：不隐式共享其他工作区记忆，不暴露平台保留身份项</div>`
             }
           </div>
 
@@ -1217,7 +1218,7 @@ window.LumenHubViews = (function () {
           <div style="display:flex;align-items:center;gap:10px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:22px;flex-wrap:wrap;">
             <strong style="font-size:15px;margin-right:8px;">能力库</strong>
             ${[
-            ['smart-home', `${icon('home', 14)} 营业档期 (Schedule)`],
+              ['smart-home', `${icon('home', 14)} 智能家居 (Smart Home)`],
               ['skills', `${icon('skills', 14)} Skills 技能`],
               ['mcp', `${icon('mcp', 14)} MCP 服务器`],
               ['plugins', `${icon('plugin', 14)} Plugins 插件`],
@@ -1248,13 +1249,13 @@ window.LumenHubViews = (function () {
       <div>
         <div class="page-head">
           <div>
-            <h1 class="page-h1">艺人营业档期与合作窗口</h1>
-            <p class="page-sub">按艺人、城市、日期与合作类型查看演出、直播、线下活动和商务窗口，保留来源与更新时间</p>
+            <h1 class="page-h1">智能家居统一控制层 (<code>home_*</code> MCP)</h1>
+            <p class="page-sub">Dot 通过品牌中立工具查询与控制设备，米家 MIoT 与 Home Assistant 凭证经 AES-GCM 密封隔离，绝不暴露给模型</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn" data-run-home-scene="review">${icon('play', 13)} 刷新本周档期</button>
-            <button class="btn" data-run-home-scene="sleep">${icon('moon', 14)} 查看待确认窗口</button>
-            <button class="btn primary" data-run-home-scene="morning">${icon('sun', 14)} 生成合作简报</button>
+            <button class="btn" data-run-home-scene="review">${icon('play', 13)} 一键场景：书房远程评审</button>
+            <button class="btn" data-run-home-scene="sleep">${icon('moon', 14)} 一键场景：23:00 全屋睡眠</button>
+            <button class="btn primary" data-run-home-scene="morning">${icon('sun', 14)} 一键场景：明早路演唤醒</button>
           </div>
         </div>
 
@@ -1298,7 +1299,7 @@ window.LumenHubViews = (function () {
             .join('')}
         </div>
 
-        <div style="font-weight:600;font-size:15px;margin-bottom:10px;">档期同步回执与来源记录</div>
+        <div style="font-weight:600;font-size:15px;margin-bottom:10px;">命令幂等回执与操作审计流 (<code>smart_home_commands</code>)</div>
         <div class="flat-list">
           ${sh.commands
             .map(
@@ -1354,8 +1355,8 @@ window.LumenHubViews = (function () {
       <div>
         <div class="page-head">
           <div>
-            <h1 class="page-h1">档期数据桥接</h1>
-            <p class="page-sub">只读读取授权艺人日历，保留来源、更新时间和确认状态；不替代艺人团队做最终承诺</p>
+            <h1 class="page-h1">MCP 服务器桥接 (<code>mcp__miniclaw__*</code>)</h1>
+            <p class="page-sub">复用 LiveDot 受控 capability handler 映射为稳定工具名；密钥写入后永不明文回显</p>
           </div>
         </div>
         <div class="flat-list">
@@ -1486,7 +1487,7 @@ window.LumenHubViews = (function () {
           ${[
             ['models', '模型配置 (Magpie)'],
             ['execution', '执行边界与容量'],
-            ['about', '关于 LumenHub'],
+            ['about', '关于 LiveDot'],
           ]
             .map(
               ([k, l]) =>
@@ -1518,7 +1519,7 @@ window.LumenHubViews = (function () {
 
               <div style="margin-bottom:26px;border-top:1px solid var(--border-soft);padding-top:22px;">
                 <div style="font-weight:600;margin-bottom:4px;">界面外观与品牌色</div>
-                <div class="small muted" style="margin-bottom:12px;">统一使用 LumenHub 暖琥珀橙 (<code>#c2410c</code>) 语义 Token，突出档期状态与确认边界</div>
+                <div class="small muted" style="margin-bottom:12px;">统一使用 LiveDot 静蓝 (<code>#1456f0</code>) 语义 Token，拒绝高饱和霓虹与卡片堆砌</div>
                 <div class="option-grid-2" style="margin-bottom:14px;">
                   <button class="choice-card ${state.theme !== 'dark' ? 'selected' : ''}" data-set-theme="light">
                     <div style="font-weight:600;">${icon('sun', 14)} 浅色模式 (Light)</div>
@@ -1530,8 +1531,8 @@ window.LumenHubViews = (function () {
                   </button>
                 </div>
                 <div class="option-grid-2">
-                  <button class="choice-card ${state.fontStyle !== 'anthropic' ? 'selected' : ''}" data-set-font="lumenhub">
-                    <div style="font-weight:600;">Hello 你好 · LumenHub</div>
+                  <button class="choice-card ${state.fontStyle !== 'anthropic' ? 'selected' : ''}" data-set-font="LiveDot">
+                    <div style="font-weight:600;">Hello 你好 · LiveDot</div>
                     <div class="tiny meta" style="margin-top:4px;">Outfit + DM Sans 现代无衬线</div>
                   </button>
                   <button class="choice-card ${state.fontStyle === 'anthropic' ? 'selected' : ''}" data-set-font="anthropic">
@@ -1568,7 +1569,7 @@ window.LumenHubViews = (function () {
               <div class="flat-list">
                 <div class="flat-row">
                   <div>
-                    <strong>TreasuresYQ 的当前设备 (桌面端)</strong>
+                    <strong>TreasuresYQ 的 MacBook Pro (macOS arm64)</strong>
                     <div class="small muted" style="margin-top:4px;">Electron Desktop Shell + Host Runner · 单次文件只读授权受控开启</div>
                   </div>
                   <span class="chip success">在线 · 当前设备</span>
@@ -1586,7 +1587,7 @@ window.LumenHubViews = (function () {
               <h1 class="page-h1" style="margin-bottom:16px;">个人资料与 Owner 称呼</h1>
               <div style="display:flex;flex-direction:column;gap:14px;">
                 <div>
-                  <label class="small muted" style="display:block;margin-bottom:4px;">个人助手对你的称呼</label>
+                  <label class="small muted" style="display:block;margin-bottom:4px;">默认协调员对你的称呼 (Home Owner Profile)</label>
                   <input class="input" id="owner-address-input" value="${esc(state.ownerProfile.preferredAddress)}" />
                 </div>
                 <button class="btn primary" id="save-owner-btn" style="align-self:flex-start;">保存称呼设置</button>
@@ -1594,7 +1595,7 @@ window.LumenHubViews = (function () {
                       : sec === 'models'
                         ? `
               <h1 class="page-h1" style="margin-bottom:8px;">模型配置 (Magpie 本地路由池)</h1>
-              <p class="page-sub" style="margin-bottom:18px;">LumenHub 使用本地演示模型模拟档期检索、来源追踪与商务 brief 整理</p>
+              <p class="page-sub" style="margin-bottom:18px;">通过 <code>MINICLAW_MODEL_API=openai-completions</code> 对接本机 Magpie <code>http://127.0.0.1:3425/v1</code></p>
               ${state.usageStats.providers
                 .map(
                   (p) => `
@@ -1608,12 +1609,15 @@ window.LumenHubViews = (function () {
                 )
                 .join('')}`
                         : `
-              <h1 class="page-h1" style="margin-bottom:8px;">执行边界与关于 LumenHub</h1>
+              <h1 class="page-h1" style="margin-bottom:8px;">执行边界与关于 LiveDot</h1>
               <p class="page-sub" style="margin-bottom:16px;">Web / PWA / Electron 共用同一套对话优先前端；Backend 统一掌管 Auth、SQLite、Scheduler、ACL 与设备审批。</p>
               <div style="padding:16px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--border);line-height:1.7;" class="small">
-                • <strong>档期检索运行时</strong>：支持流式输出、来源追踪、更新时间和待确认状态。<br/>
-                • <strong>只读日历 + 人工确认</strong>：日常查询自动完成，商务邀约和档期锁定必须由 TreasuresYQ 确认。<br/>
+                • <strong>Pi Agent Runtime</strong>：支持流式输出、工具桥接、JSONL/Durable 持久化会话恢复与 Subagents 生命周期管理。<br/>
+                • <strong>Host + Docker 双轨隔离</strong>：日常个人助手低延迟本地运行，高隔离任务一键进入 <code>helsome/miniclaw-agent:latest</code> 容器。<br/>
                 • <strong>零特权桌面壳</strong>：Electron Renderer 关闭 <code>nodeIntegration</code>、开启 <code>contextIsolation</code> 与沙箱。
+              </div>
+              <div style="margin-top:14px;">
+                <button class="btn primary" id="open-arch-from-about" type="button">查看完整设计架构与状态机图</button>
               </div>`
             }
           </div>

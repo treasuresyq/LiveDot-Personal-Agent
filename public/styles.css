@@ -1,4 +1,4 @@
-/* LumenHub Design System — entertainment schedule assistant */
+/* LiveDot Design System — Conversation-First Static Interactive Demo */
 :root {
   --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
   --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
@@ -18,10 +18,10 @@
   --border: #e5e7eb;
   --border-soft: #f2f3f5;
 
-  --accent: #c2410c;
-  --accent-hover: #9a3412;
-  --accent-active: #7c2d12;
-  --accent-soft: rgba(194, 65, 12, 0.10);
+  --accent: #1456f0;
+  --accent-hover: #2563eb;
+  --accent-active: #1d4ed8;
+  --accent-soft: rgba(20, 86, 240, 0.08);
   --accent-on: #ffffff;
 
   --success: #16a34a;
@@ -64,11 +64,11 @@
   --border: #303641;
   --border-soft: #252a32;
 
-  --accent: #fb923c;
-  --accent-hover: #fdba74;
-  --accent-active: #fed7aa;
-  --accent-soft: rgba(251, 146, 60, 0.16);
-  --accent-on: #2a0f05;
+  --accent: #8fb1ff;
+  --accent-hover: #abc3ff;
+  --accent-active: #c3d3ff;
+  --accent-soft: rgba(143, 177, 255, 0.13);
+  --accent-on: #111318;
 
   --success: #4ade80;
   --success-soft: rgba(74, 222, 128, 0.14);

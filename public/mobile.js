@@ -1,7 +1,7 @@
 'use strict';
 
 (function () {
-  const STORAGE_KEY = 'lumenhub_demo_state_v1';
+  const STORAGE_KEY = 'LiveDot_static_demo_state_v4';
 
   const SHAPES = {
     blob: 'M31 5C46 3 59 17 59 32C59 48 46 60 30 59C14 59 4 46 5 30C6 15 16 5 31 5Z',
@@ -73,7 +73,7 @@
         if (parsed && Array.isArray(parsed.dots)) return parsed;
       }
     } catch {}
-    return window.createInitialLumenHubState();
+    return window.createInitialLiveDotState();
   }
 
   let state = loadState();
@@ -298,7 +298,7 @@
     } else if (route === '/me') {
       contentHtml = `
         <div class="m-header">
-          <strong style="font-size:18px;padding-left:4px;">档期与设置</strong>
+          <strong style="font-size:18px;padding-left:4px;">智能家居与设置</strong>
           <button class="m-btn" style="min-height:32px;font-size:12px;" id="m-theme-btn">${state.theme === 'dark' ? mIcon('sun', 13) + ' 浅色' : mIcon('moon', 13) + ' 深色'}</button>
         </div>
         <div class="m-scroll">
@@ -306,7 +306,7 @@
             <strong>Owner: ${esc(state.ownerProfile.preferredAddress)}</strong>
             <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">Magpie GLM-5.3 / GLM-5.3-Flash 已连接 · 桌面与移动端状态共享</div>
           </div>
-          <div style="font-weight:600;margin:14px 0 8px;">艺人营业窗口</div>
+          <div style="font-weight:600;margin:14px 0 8px;">全屋智能快捷控制 (<code>home_*</code>)</div>
           ${state.smartHome.devices
             .map(
               (d) => `
@@ -364,12 +364,15 @@
       <div class="phone-stage">
         <div style="margin-bottom:10px;display:flex;gap:12px;align-items:center;font-size:12.5px;">
           <a href="index.html#/chat/xiaodian" style="color:var(--accent);text-decoration:none;font-weight:600;">${mIcon('arrowLeft', 14)} 返回桌面端完整工作台</a>
-          <span style="color:var(--meta);">LumenHub 移动端：随时查档，单手确认商务预沟通</span>
+          <span style="color:var(--meta);">LiveDot 移动端布局规范：活动会话无常驻底栏遮挡，审批统一收拢至 Bottom Sheet</span>
         </div>
         <div class="phone-frame">
           <div class="m-status-strip">
-            <span style="font-weight:600;color:var(--fg-strong);">LumenHub</span>
-            <span><span style="color:var(--success);">${mIcon('dot', 8)}</span> 已连接服务端 · 跨设备接续</span>
+            <span style="font-weight:600;color:var(--fg-strong);">LiveDot</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button class="m-btn" id="m-open-arch-btn" type="button" style="min-height:24px;padding:0 8px;font-size:11px;">设计架构</button>
+              <span><span style="color:var(--success);">${mIcon('dot', 8)}</span> 跨设备接续</span>
+            </div>
           </div>
 
           ${contentHtml}
@@ -389,7 +392,7 @@
                 <span>${mIcon('target', 18)}</span><span>工作</span>
               </button>
               <button class="m-tab ${route === '/me' ? 'active' : ''}" data-m-nav="/me">
-                <span>${mIcon('home', 18)}</span><span>档期与我</span>
+                <span>${mIcon('home', 18)}</span><span>家居与我</span>
               </button>
             </nav>`
               : ''
@@ -419,6 +422,9 @@
       saveState();
       render();
     });
+    document.getElementById('m-open-arch-btn')?.addEventListener('click', () => {
+      window.openProjectArchModal && window.openProjectArchModal('arch');
+    });
 
     document.querySelectorAll('[data-m-decide]').forEach((btn) => {
       btn.onclick = () => {
@@ -446,7 +452,7 @@
         const r = await fetch('/api/magpie/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ model: 'auto/glm-5.3-flash', messages: [{ role: 'system', content: `你是 LumenHub 的 ${dot.name}，简短自然用中文回答 TreasuresYQ。` }, { role: 'user', content: txt }], max_tokens: 400 }),
+          body: JSON.stringify({ model: 'auto/glm-5.3-flash', messages: [{ role: 'system', content: `你是 LiveDot 的 ${dot.name}，简短自然用中文回答主人 TreasuresYQ。` }, { role: 'user', content: txt }], max_tokens: 400 }),
         });
         if (r.ok) {
           const j = await r.json();

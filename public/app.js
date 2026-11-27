@@ -1,8 +1,8 @@
 'use strict';
 
 (function () {
-  const STORAGE_KEY = 'lumenhub_demo_state_v1';
-  const V = window.LumenHubViews;
+  const STORAGE_KEY = 'LiveDot_static_demo_state_v4';
+  const V = window.LiveDotViews;
 
   function loadState() {
     try {
@@ -12,7 +12,7 @@
         if (parsed && Array.isArray(parsed.dots) && parsed.memories) return parsed;
       }
     } catch {}
-    return window.createInitialLumenHubState();
+    return window.createInitialLiveDotState();
   }
 
   let state = loadState();
@@ -194,7 +194,7 @@
             mcps: ['filesystem-scoped'],
             description: createDraft.dotPrompt.trim() || `${name} 的独立工作区会话`,
             quickPrompts: [`你好 ${name}，请介绍一下你能帮我处理哪些工作？`],
-            systemPrompt: createDraft.dotPrompt.trim() || `你是 ${name}（${createDraft.dotRole}），LumenHub 个人团队成员。`,
+            systemPrompt: createDraft.dotPrompt.trim() || `你是 ${name}（${createDraft.dotRole}），LiveDot 个人团队成员。`,
           };
           state.dots.push(newDot);
           state.conversations[id] = [];
@@ -252,9 +252,9 @@
       ...state.dots.map((d) => ({ label: `Dot · ${d.name}`, sub: `${d.roleLabel} (${d.modelLabel})`, path: `/chat/${d.id}` })),
       ...state.groups.map((g) => ({ label: `群聊 · ${g.name}`, sub: `${g.messages.length} 条消息`, path: `/group/${g.id}` })),
       { label: '我的工作 (Goals & 例行任务)', sub: '持续推进目标', path: '/work' },
-      { label: `需要你处理 (${pendingApprovalCount()})`, sub: '商务邀约 / 档期确认 / 对外发送审批', path: '/attention' },
+      { label: `需要你处理 (${pendingApprovalCount()})`, sub: '成果审批 / 设备只读权限 / 智能家居审批', path: '/attention' },
       { label: '工作区记忆库 (Workspace Memory v2)', sub: 'CAS 版本与溯源回溯', path: '/memory' },
-      { label: '档期与能力面板', sub: '艺人日历 + 商务 brief', path: '/capabilities/smart-home' },
+      { label: '智能家居控制面板 (home_* MCP)', sub: '米家 MIoT + Home Assistant', path: '/capabilities/smart-home' },
       { label: '能力库：Skills / MCP / Plugins', sub: '能力 Manifest 解析', path: '/capabilities/mcp' },
       { label: '模型路由与真实 GLM 用量监控', sub: 'Magpie 127.0.0.1:3425', path: '/usage' },
       { label: '系统与外观设置', sub: '浅色/深色、渠道 ACL、安全设备', path: '/settings' },
@@ -262,7 +262,7 @@
 
     const wrap = openModal(
       '搜索 Dot、群聊、记忆或页面 (⌘K)',
-      `<input class="input" id="cmd-q" placeholder="输入关键词，如：Lumen、林夏、档期、商务、审批..." style="margin-bottom:10px;" />
+      `<input class="input" id="cmd-q" placeholder="输入关键词，如：小点、发布冲刺群、记忆、智能家居、审批..." style="margin-bottom:10px;" />
        <div id="cmd-list" style="max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;"></div>`,
       () => true,
       '关闭'
@@ -301,8 +301,8 @@
       .map((m) => `- [${m.kind} r${m.revision}] ${m.title}: ${m.content}`)
       .join('\n');
 
-    const sysPrompt = `${dot.systemPrompt || `你是 LumenHub 的助手 ${dot.name}（${dot.roleLabel}）。`}
-个人称呼：${state.ownerProfile.preferredAddress || 'TreasuresYQ'}。
+    const sysPrompt = `${dot.systemPrompt || `你是 LiveDot 的助手 ${dot.name}（${dot.roleLabel}）。`}
+主人称呼：${state.ownerProfile.preferredAddress || 'TreasuresYQ'}。
 当前工作区 (${dot.workspaceJid}, storeRevision=#${wsMem.storeRevision}) 已注入长期记忆：
 ${memLines || '（暂无活跃记忆）'}
 ${extraContext}
@@ -341,7 +341,7 @@ ${extraContext}
 
     // Pure Static Offline Fallback (works on Vercel / GitHub Pages / OSS with zero server!)
     return {
-      content: `收到，${state.ownerProfile.preferredAddress || 'TreasuresYQ'}！作为 **${dot.name}**，我已经结合当前工作区（\`${dot.workspaceJid}\`，记忆版本 \`r${wsMem.storeRevision}\`）完成分析：\n\n1. **核心结论**：针对「${userText.slice(0, 48)}」，当前档期与授权范围满足检索条件，建议优先确认时间、地点和合作类型。\n2. **下一步动作**：如需向艺人团队发起商务预沟通，我会生成可审计预览供你确认。`,
+      content: `收到，${state.ownerProfile.preferredAddress || 'TreasuresYQ'}！作为 **${dot.name}**，我已经结合当前工作区（\`${dot.workspaceJid}\`，记忆版本 \`r${wsMem.storeRevision}\`）完成分析：\n\n1. **核心结论**：针对「${userText.slice(0, 48)}」，当前能力边界与权限核验均满足执行条件，建议优先在受控会话内推进闭环。\n2. **下一步动作**：如需写入长期记忆或触发设备/家居敏感操作，我会按 LiveDot 规范生成可审计回执供你确认。`,
       reasoning: '',
       model: `${dot.modelLabel} · 静态离线沙箱`,
       tokens: '离线即时响应',
@@ -503,7 +503,7 @@ ${extraContext}
   /* Main Render */
   function render() {
     document.documentElement.setAttribute('data-theme', state.theme === 'dark' ? 'dark' : 'light');
-    document.documentElement.setAttribute('data-font', state.fontStyle === 'anthropic' ? 'anthropic' : 'lumenhub');
+    document.documentElement.setAttribute('data-font', state.fontStyle === 'anthropic' ? 'anthropic' : 'LiveDot');
 
     const { path, params } = parseRoute();
     const pendingCount = pendingApprovalCount();
@@ -542,7 +542,7 @@ ${extraContext}
         <aside class="rail ${state.railCollapsed ? 'collapsed' : ''}">
           <div class="rail-brand">
             ${V.appLogo(28)}
-            <span class="brand-name">LumenHub</span>
+            <span class="brand-name">LiveDot</span>
           </div>
 
           <div class="rail-search-row">
@@ -616,7 +616,7 @@ ${extraContext}
 
             <button class="rail-row ${path.startsWith('/capabilities') || path === '/usage' ? 'active' : ''}" data-nav="/capabilities/smart-home">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-              <span class="row-text">档期与能力</span>
+              <span class="row-text">高级功能与家居</span>
             </button>
 
             <button class="rail-row ${path === '/settings' ? 'active' : ''}" data-nav="/settings">
@@ -637,10 +637,11 @@ ${extraContext}
         <main class="main-stage">
           <div class="continuity-bar">
             <div style="display:flex;align-items:center;gap:10px;">
-              <span><span class="status-dot"></span>已连接 · LumenHub 档期演示数据</span>
+              <span><span class="status-dot"></span>已连接服务端 · 真实 Magpie GLM 驱动</span>
               <button class="bar-link" data-nav="/usage">${V.icon('chart', 13)} 用量 (${state.usageStats.totalCalls} 轮)</button>
             </div>
             <div class="continuity-right">
+              <button class="bar-link" id="open-arch-intro-btn" type="button">${V.icon('layers', 13)} 架构与状态机</button>
               <a class="bar-link" href="mobile.html#/chat/xiaodian">${V.icon('phone', 13)} 跨设备 / 移动端体验</a>
               <button class="bar-link" id="toggle-theme-btn">${state.theme === 'dark' ? V.icon('sun', 13) + ' 浅色' : V.icon('moon', 13) + ' 深色'}</button>
               <button class="bar-link" id="reset-demo-btn">${V.icon('refresh', 13)} 重置演示</button>
@@ -685,7 +686,7 @@ ${extraContext}
 
     document.getElementById('reset-demo-btn')?.addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
-      state = window.createInitialLumenHubState();
+      state = window.createInitialLiveDotState();
       render();
       toast('已恢复初始 Magpie GLM 真实生成数据集');
     });
@@ -693,6 +694,12 @@ ${extraContext}
     document.getElementById('open-search-btn')?.addEventListener('click', openSearchPalette);
     document.getElementById('rail-create-btn')?.addEventListener('click', openUnifiedCreateModal);
     document.getElementById('open-create-modal')?.addEventListener('click', openUnifiedCreateModal);
+    document.getElementById('open-arch-intro-btn')?.addEventListener('click', () => {
+      window.openProjectArchModal && window.openProjectArchModal('arch');
+    });
+    document.getElementById('open-arch-from-about')?.addEventListener('click', () => {
+      window.openProjectArchModal && window.openProjectArchModal('arch');
+    });
 
     // Context Sheet open/close/tabs
     document.querySelectorAll('[data-open-sheet]').forEach((btn) => {
@@ -712,7 +719,7 @@ ${extraContext}
 
     document.querySelectorAll('[data-open-dot-detail]').forEach((row) => {
       row.onclick = () => {
-        state.sheet = { open: true, mode: 'dot-detail', targetId: row.dataset.openDotDetail, subTab: 'capabilities' };
+        state.sheet = { open: true, mode: 'dot-detail', targetId: row.dataset.LiveDotDetail, subTab: 'capabilities' };
         saveState();
         render();
       };

@@ -1,6 +1,6 @@
 {
-  "name": "lumenhub-demo",
-  "main": "lumenhub-demo-worker/worker.js",
+  "name": "livedot-demo",
+  "main": "livedot-demo-worker/worker.js",
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "workers_dev": true,
   "compatibility_date": "2026-11-22"
