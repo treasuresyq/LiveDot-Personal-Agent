@@ -6,5 +6,5 @@ export const appNotificationIconUrl = `${import.meta.env.BASE_URL}icons/icon-192
 
 /** Presentation only. Keep persisted compatibility keys and custom site names. */
 export function productAppName(name?: string | null): string {
-  return !name || ['Miniclaw', 'MiniClaw'].includes(name) ? 'OpenDot' : name;
+  return !name || ['Miniclaw', 'MiniClaw'].includes(name) ? 'LiveDot' : name;
 }

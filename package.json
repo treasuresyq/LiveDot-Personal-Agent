@@ -1,7 +1,7 @@
 {
   "name": "miniclaw",
   "version": "1.0.0",
-  "description": "OpenDot: self-hosted personal AI assistant and team powered by Pi Runtime.",
+  "description": "LiveDot: self-hosted personal AI assistant and team powered by Pi Runtime.",
   "type": "module",
   "main": "dist/index.js",
   "scripts": {

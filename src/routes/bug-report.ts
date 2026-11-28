@@ -492,7 +492,7 @@ bugReportRoutes.post('/submit', authMiddleware, async (c) => {
   const { title, body } = parseResult.data;
 
   // Append submitter info
-  const fullBody = `${body}\n\n---\n> Submitted via OpenDot by ${user.display_name || user.username}`;
+  const fullBody = `${body}\n\n---\n> Submitted via LiveDot by ${user.display_name || user.username}`;
 
   // Try gh CLI first
   const caps = await checkCapabilities();

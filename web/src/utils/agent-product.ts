@@ -10,7 +10,7 @@ export interface AgentWorkspaceSection {
 }
 
 export function getAgentProfileDisplayName(name?: string | null): string {
-  return name || 'OpenDot';
+  return name || 'LiveDot';
 }
 
 export function getCustomAgentProfiles<T extends { is_default: boolean }>(

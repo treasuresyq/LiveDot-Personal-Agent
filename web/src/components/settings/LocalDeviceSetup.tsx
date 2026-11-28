@@ -116,7 +116,7 @@ export function LocalDeviceSetup({ onCreated, beforeConnect }: { onCreated: () =
     } finally { setBusy(false); }
   }
   if (!paths) return <p className="text-sm">正在检查本机节点环境…</p>;
-  if (!paths.available) return <p className="text-sm text-muted-foreground">本机向导需要 macOS 上可用的 OpenDot 设备节点运行环境；其他设备请使用本地节点配置。</p>;
+  if (!paths.available) return <p className="text-sm text-muted-foreground">本机向导需要 macOS 上可用的 LiveDot 设备节点运行环境；其他设备请使用本地节点配置。</p>;
   return <section className="space-y-3 rounded-xl border border-border p-4">
     <h2 className="font-semibold">连接本机电脑操作</h2>
     <label className="block text-sm">连接方式<select className="mt-1 min-h-11 w-full rounded-lg border bg-background px-3" value={kind} onChange={(event) => setKind(event.target.value as typeof kind)}><option value="computer">电脑操作（自动选择窗口）</option><option value="kimicu">指定窗口（高级）</option><option value="webbridge">WebBridge 页面读取</option></select></label>

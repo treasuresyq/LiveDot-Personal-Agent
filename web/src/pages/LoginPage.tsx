@@ -151,12 +151,12 @@ export function LoginPage() {
           <div className="w-9 h-9 rounded-xl overflow-hidden">
             <img
               src={appIconUrl}
-              alt="OpenDot"
+              alt="LiveDot"
               className="w-full h-full object-cover"
             />
           </div>
           <span className="text-lg font-semibold text-foreground tracking-tight">
-            OpenDot
+            LiveDot
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -229,7 +229,7 @@ export function LoginPage() {
                   <div className="w-12 h-12 lg:w-14 lg:h-14 rounded-2xl overflow-hidden">
                     <img
                       src={appIconUrl}
-                      alt="OpenDot"
+                      alt="LiveDot"
                       className="w-full h-full object-cover"
                     />
                   </div>
@@ -240,7 +240,7 @@ export function LoginPage() {
                 </h2>
                 <p className="text-muted-foreground text-xs lg:text-sm text-center mb-5 lg:mb-6">
                   {tab === 'login'
-                    ? '登录以继续使用 OpenDot'
+                    ? '登录以继续使用 LiveDot'
                     : regStatus.requireInviteCode
                       ? '需要邀请码才能注册'
                       : '创建你的账户'}

@@ -217,7 +217,7 @@ routes.post('/webbridge-tab', async (c) => {
         body: JSON.stringify({
           action: 'navigate',
           session,
-          args: { url: target.href, newTab: true, group_title: 'OpenDot' },
+          args: { url: target.href, newTab: true, group_title: 'LiveDot' },
         }),
         signal: AbortSignal.timeout(15000),
       },

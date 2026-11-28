@@ -1,6 +1,6 @@
 {
-  "name": "OpenDot",
-  "short_name": "OpenDot",
+  "name": "LiveDot",
+  "short_name": "LiveDot",
   "description": "Your personal AI team",
   "start_url": "./",
   "display": "standalone",

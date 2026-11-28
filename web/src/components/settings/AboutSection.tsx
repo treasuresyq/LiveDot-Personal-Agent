@@ -17,7 +17,7 @@ export function AboutSection() {
     <div className="space-y-6">
       {/* 项目信息 */}
       <div>
-        <h2 className="text-lg font-semibold text-foreground mb-1">OpenDot</h2>
+        <h2 className="text-lg font-semibold text-foreground mb-1">LiveDot</h2>
         <p className="text-sm text-muted-foreground">
           基于 Pi Runtime 的个人 AI 助手与团队
         </p>
@@ -36,7 +36,7 @@ export function AboutSection() {
             rel="noopener noreferrer"
             className="text-sm text-primary hover:text-primary/80 inline-flex items-center gap-1"
           >
-            helsome/OpenDot
+            LiveDot
             <ExternalLink className="w-3 h-3" />
           </a>
         </div>
@@ -98,7 +98,7 @@ export function AboutSection() {
               <ExternalLink className="w-3 h-3" />
             </a>
             <p className="mt-1 leading-relaxed">
-              自托管个人智能体产品方向的重要参考。OpenDot 使用 Pi Runtime，
+              自托管个人智能体产品方向的重要参考。LiveDot 使用 Pi Runtime，
               并在其上提供可观察的任务、渠道与团队控制。
             </p>
           </div>
